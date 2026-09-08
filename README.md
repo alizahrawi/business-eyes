@@ -19,8 +19,8 @@ business-eyes/
 │   └── styles.css
 ├── .editorconfig
 ├── .gitignore
-├── package.json
-└── vercel.json                    # Vercel build and security headers
+├── netlify.toml                   # Netlify build and security headers
+└── package.json
 ```
 
 ## Local preview
@@ -35,22 +35,23 @@ npm run preview
 
 Open `http://127.0.0.1:4173`.
 
-## Publish through GitHub and Vercel
+## Publish through GitHub and Netlify
 
 1. Create an empty GitHub repository named `business-eyes`.
 2. From this folder, initialize Git, commit the files, select `main`, add the GitHub remote, and push.
-3. In Vercel, choose **Add New → Project**, import the GitHub repository, and keep the configuration detected from `vercel.json`.
-4. Deploy the project.
-5. In **Project Settings → Domains**, add `bizeyz.xyz` and optionally `www.bizeyz.xyz`.
-6. Add the DNS records Vercel shows at the registrar where the domain is managed.
-7. Choose the preferred domain and redirect the other version to it.
+3. In Netlify, choose **Add new project → Import an existing project**, select GitHub, and import the repository.
+4. Netlify reads `netlify.toml`; confirm that the build command is `npm run check && npm run build` and the publish directory is `dist`.
+5. Publish the project.
+6. In **Domain management → Production domains**, add `bizeyz.xyz` and optionally `www.bizeyz.xyz`.
+7. Add the DNS records Netlify shows at the registrar where the domain is managed.
+8. Choose the preferred domain and redirect the other version to it.
 
-Every push to `main` triggers both the GitHub quality check and a fresh Vercel production deployment. Pull requests receive their own Vercel preview URL.
+Every push to `main` triggers both the GitHub quality check and a fresh Netlify production deployment. Pull requests can receive Netlify Deploy Preview URLs.
 
 ## Security notes
 
 - No forms, cookies, analytics, trackers, accounts, database, or collected personal data.
 - No third-party runtime packages.
 - The LinkedIn link is isolated with `noopener noreferrer`.
-- Vercel applies a restrictive Content Security Policy and other browser security headers.
+- Netlify applies a restrictive Content Security Policy and other browser security headers.
 - Motion is disabled automatically for visitors who prefer reduced motion.
