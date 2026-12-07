@@ -5,6 +5,7 @@ import { extname, resolve, sep } from "node:path";
 
 const root = resolve("dist");
 const port = Number(process.env.PORT || 4173);
+const host = process.env.HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1");
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -36,6 +37,6 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
   }
-}).listen(port, "127.0.0.1", () => {
-  console.log(`Local preview: http://127.0.0.1:${port}`);
+}).listen(port, host, () => {
+  console.log(`Listening: http://${host}:${port}`);
 });
